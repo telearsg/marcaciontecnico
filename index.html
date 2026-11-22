@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro de asistencia</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:#1b2430;font:16px system-ui,sans-serif}
+header{background:#fff;border-bottom:1px solid #d7dce2}
+header h1,main{max-width:520px;margin:auto;padding:16px}
+h1{font-size:1.2rem}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{width:100%;font:inherit;padding:12px;border:1px solid #8993a0;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+button{min-height:132px;border:0;border-radius:6px;color:white;font:700 .83rem system-ui;display:grid;align-content:center;justify-items:center;gap:10px;cursor:pointer}
+button span{font-size:30px;border-radius:50%;background:#ffffff25;width:46px;line-height:46px}
+button:focus-visible{outline:3px solid #171d25;outline-offset:3px}
+</style>
+<header><h1>Registro de asistencia</h1></header>
+<main>
+<form id="asistencia" method="post" action="https://script.google.com/macros/s/AKfycbzsRPRx3AEmeaQqZVRtNuGRqPtAc7x7E7Lr210BDo8jqwMptrgGpKtCHcWYiGlvhEpy/exec">
+  <label for="correo">Correo electrónico</label>
+  <input id="correo" name="correo" type="email" required autocomplete="email" maxlength="254">
+  <input type="hidden" name="horaCelular">
+  <input type="hidden" name="zonaCelular">
+  <div class="grid">
+    <button name="evento" value="ENTRADA" style="background:#166236"><span aria-hidden="true">⇥</span>ENTRADA</button>
+    <button name="evento" value="ALMUERZO" style="background:#8b3b0e"><span aria-hidden="true">♨</span>ALMUERZO</button>
+    <button name="evento" value="RETORNO ALMUERZO" style="background:#203ea5"><span aria-hidden="true">↶</span>RETORNO ALMUERZO</button>
+    <button name="evento" value="SALIDA" style="background:#692047"><span aria-hidden="true">⇨</span>SALIDA</button>
+  </div>
+  <p id="estado" role="status"></p>
+</form>
+</main>
+<script>
+const form = document.querySelector('#asistencia');
+form.addEventListener('submit', (event) => {
+  if (!event.submitter || !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(form.getAttribute('action'))) {
+    event.preventDefault();
+    document.querySelector('#estado').textContent = 'Configura la URL /exec de Apps Script.';
+    return;
+  }
+  const now = new Date();
+  form.elements.horaCelular.value = now.toISOString();
+  form.elements.zonaCelular.value = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+});
+</script>
+</html>
+
+
